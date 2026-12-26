@@ -3,10 +3,14 @@
 Campus Resource Booking Service, variant 0 (lab equipment / loan).
 CSC337 Advanced Web Technologies, Lab Final. **Nabeel Ahmad, FA23-BCS-140**
 
+- Live site: https://campus-lab-loans.vercel.app
+- Health check: https://campus-lab-loans.vercel.app/api/health
+- Live API: https://campus-lab-loans-api.vercel.app/api/v1/resources
+
 - `api/` is the midterm Express service, completed with the `/api/v1` contract
 - `web/` is the Next.js frontend for the final
 - `DECISIONS.md` explains the rendering strategy of each page
-- `evidence/` has the test output, logs, health check and screenshots
+- `evidence/` has the test output, logs, health check and screenshots (captured from a local production build)
 
 ## Run it
 
@@ -57,7 +61,8 @@ Two projects from this one repository:
 1. Root directory `api`. Copy its address after it deploys.
 2. Root directory `web`, with the environment variable `API_BASE_URL` set to that address.
 
-`NEXTAUTH_SECRET` and `JWT_SECRET` are optional: a random value is created when they are missing.
+`NEXTAUTH_SECRET` and `JWT_SECRET` are optional: a random value is created for each deployment when they are
+missing, so people have to sign in again after a new deployment.
 
 **Data on Vercel:** without a database the API keeps its SQLite file in the server instance's temporary folder, so new
 loans disappear when Vercel restarts it and the demo data comes back. To keep them, add a Turso database to the `api`
