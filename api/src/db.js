@@ -102,6 +102,14 @@ function checkPassword(password, stored) {
 const dayFromNow = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 const timeFromNow = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 19).replace('T', ' ');
 
+function deploymentSecret() {
+  try {
+    return require('./secret.generated.json').jwtSecret; // written by build-secret.js on Vercel
+  } catch {
+    return undefined;
+  }
+}
+
 let secret;
 async function init() {
   await db.batch(SCHEMA.map((sql) => [sql]));
@@ -128,9 +136,9 @@ async function init() {
     ]);
   }
 
-  // Signing key: JWT_SECRET if set, otherwise one random key kept in the database (never in the code).
+  // Signing key: JWT_SECRET if set, else the one made for this deployment, else one kept in the database.
   await db.run('INSERT OR IGNORE INTO settings (key,value) VALUES (?,?)', 'jwt_secret', crypto.randomBytes(32).toString('hex'));
-  secret = process.env.JWT_SECRET || (await db.get("SELECT value FROM settings WHERE key = 'jwt_secret'")).value;
+  secret = process.env.JWT_SECRET || deploymentSecret() || (await db.get("SELECT value FROM settings WHERE key = 'jwt_secret'")).value;
 }
 
 let readyPromise;
