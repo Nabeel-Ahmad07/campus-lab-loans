@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-board: #f5bd0a;      /* the painted tool board */
+  --color-board-deep: #d99f00; /* outline left behind when a tool is out */
+  --color-ink: #12203a;
+  --color-soft: #51607a;       /* secondary text, 6:1 on paper */
+  --color-paper: #f3f5f8;
+  --color-line: #c8d0dc;
+  --color-go: #14693f;
+  --color-go-wash: #dff2e7;
+  --color-stop: #ae2415;
+  --color-stop-wash: #fdebe7;
+  --color-wait-wash: #fff1c2;
+
+  --ease-settle: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+:root { --cut: #fff; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-ink antialiased; }
+  h1, h2 { font-stretch: 118%; letter-spacing: -0.02em; text-wrap: balance; }
+  button:not(:disabled), label:has(input:not(:disabled)), select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  ::selection { background: var(--color-board); }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md px-5 font-semibold transition-[background-color,transform,box-shadow] duration-150;
+  }
+  .btn:active:not(:disabled) { transform: translateY(2px); }
+  .btn:disabled { @apply cursor-not-allowed opacity-60; }
+  .btn-ink { @apply bg-ink text-white hover:bg-[#22365c]; }
+  .btn-line { @apply border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white; }
+  .btn-small { @apply min-h-9 px-3 text-sm; }
+
+  .field { @apply w-full rounded-md border-2 border-line bg-white px-3 py-2.5 text-ink transition-colors placeholder:text-soft hover:border-soft; }
+  .field[aria-invalid="true"] { @apply border-stop; }
+  .error-text { @apply mt-1.5 text-sm font-medium text-stop; }
+
+  /* Peg holes, 28 px apart */
+  .pegboard {
+    background-color: var(--color-board);
+    background-image: radial-gradient(circle, rgb(18 32 58 / 0.2) 2.5px, transparent 3px);
+    background-size: 28px 28px;
+    background-position: 14px 14px;
+  }
+}
+
+@keyframes settle {
+  from { transform: translateY(-14px); opacity: 0; }
+}
+@keyframes sweep {
+  to { transform: translateX(400%); }
+}
+@keyframes nudge {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.settle { animation: settle 280ms var(--ease-settle); }
+.nudge { animation: nudge 140ms ease-in-out 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
