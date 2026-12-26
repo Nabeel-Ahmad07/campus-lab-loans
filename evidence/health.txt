@@ -1,0 +1,9 @@
+$ curl -i http://localhost:3000/api/health     (API running)
+HTTP/1.1 200 OK
+{"status":"healthy","uptime":38,"timestamp":"2026-12-26T21:04:47.439Z","dependencies":{"api":"up"}}
+
+
+$ curl -i http://localhost:3000/api/health     (API stopped)
+HTTP/1.1 503 Service Unavailable
+{"status":"unhealthy","uptime":39,"timestamp":"2026-12-26T21:04:48.502Z","dependencies":{"api":"down"}}
+

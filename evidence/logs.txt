@@ -1,0 +1,17 @@
+Correlation id evidence, Nabeel Ahmad, FA23-BCS-140
+Captured 2026-12-26T21:04:46Z from the production build running locally (web on port 3000, API on port 4000).
+
+$ curl -i -b cookies.txt -H "x-correlation-id: exam-FA23-BCS-140" -H "content-type: application/json" -d '{"resourceId":4,"quantity":1,"purpose":"Correlation id check","dueDate":"2027-01-01"}' http://localhost:3000/api/bookings
+HTTP/1.1 201 Created
+x-correlation-id: exam-FA23-BCS-140
+content-type: application/json
+{"data":{"id":7,"resourceId":4,"resourceName":"Arduino Uno kit","resourceKind":"arduino","quantity":1,"purpose":"Correlation id check","status":"pending","dueDate":"2027-01-01","createdAt":"2026-12-26T21:04:46Z","returnedAt":null,"student":{"id":3,"username":"student1","name":"Student One"}}}
+
+Log lines of the Next.js app for this request:
+{"level":30,"time":"2026-12-26T21:04:46.904Z","service":"campus-loans-web","correlationId":"exam-FA23-BCS-140","method":"POST","path":"/api/bookings","msg":"request started"}
+{"level":30,"time":"2026-12-26T21:04:46.911Z","service":"campus-loans-web","correlationId":"exam-FA23-BCS-140","api":"POST /bookings","status":201,"ms":5,"msg":"api call"}
+{"level":30,"time":"2026-12-26T21:04:46.912Z","service":"campus-loans-web","correlationId":"exam-FA23-BCS-140","method":"POST","path":"/api/bookings","status":201,"ms":8,"msg":"request completed"}
+
+Log lines of the booking API for the same request (the id is passed on):
+{"level":30,"time":"2026-12-26T21:04:46.910Z","service":"campus-loans-api","correlationId":"exam-FA23-BCS-140","bookingId":7,"resourceId":4,"quantity":1,"msg":"booking created"}
+{"level":30,"time":"2026-12-26T21:04:46.914Z","service":"campus-loans-api","correlationId":"exam-FA23-BCS-140","method":"POST","path":"/api/v1/bookings","status":201,"ms":7,"msg":"request completed"}
