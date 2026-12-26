@@ -5,6 +5,7 @@
   "main": "server.js",
   "engines": { "node": ">=20" },
   "scripts": {
+    "postinstall": "node src/build-secret.js",
     "start": "node server.js",
     "test": "node --test test/api.test.js"
   },
