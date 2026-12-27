@@ -5,12 +5,12 @@ CSC337 Advanced Web Technologies, Lab Final. **Nabeel Ahmad, FA23-BCS-140**
 
 - Live site: https://campus-lab-loans.vercel.app
 - Health check: https://campus-lab-loans.vercel.app/api/health
-- Live API: https://campus-lab-loans-api.vercel.app/api/v1/resources
 
 - `api/` is the midterm Express service, completed with the `/api/v1` contract
 - `web/` is the Next.js frontend for the final
+- `REPORT.docx` is the project report with screenshots
 - `DECISIONS.md` explains the rendering strategy of each page
-- `evidence/` has the test output, logs, health check and screenshots (captured from a local production build)
+- `evidence/` has the test output, logs, health check and screenshots (files named `live-` are from the live site, the rest from a local production build)
 
 ## Run it
 
